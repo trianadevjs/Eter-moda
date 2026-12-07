@@ -74,7 +74,7 @@ function subscribe() {
       <div class="legal">
         <NuxtLink to="/">Privacidad</NuxtLink>
         <NuxtLink to="/">Términos</NuxtLink>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.instagram.com/eter_moda/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
