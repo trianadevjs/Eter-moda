@@ -1,0 +1,54 @@
+name: Deploy Nuxt a GitHub Pages
+
+on:
+  push:
+    branches: [main]   # cambia a "master" si tu rama principal se llama así
+  workflow_dispatch:   # permite lanzarlo manualmente desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm   # si usas pnpm o yarn, cámbialo (ver notas)
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build (preset github_pages)
+        run: npx nuxt build --preset github_pages
+        env:
+          # Para repos de proyecto (usuario.github.io/mi-repo) la app vive en /mi-repo/
+          # Si tu repo se llama usuario.github.io, cambia esto a: /
+          NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
+
+      - name: Subir artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./.output/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
