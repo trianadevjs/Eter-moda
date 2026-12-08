@@ -70,7 +70,7 @@ function subscribe() {
     </div>
 
     <div class="bottom">
-      <span>© {{ year }} MAREA, Torreón, Coahuila.</span>
+      <span>© {{ year }} ETER, Torreón, Coahuila.</span>
       <div class="legal">
         <NuxtLink to="/">Privacidad</NuxtLink>
         <NuxtLink to="/">Términos</NuxtLink>
