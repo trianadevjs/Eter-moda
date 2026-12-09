@@ -135,7 +135,7 @@ function addToBag() {
         <p v-if="product.fitNote" class="fit">{{ product.fitNote }}</p>
         <p v-if="sizeError" class="error" role="alert">Elige una talla para continuar.</p>
 
-        <button type="button" class="buy" @click="addToBag">
+        <!-- <button type="button" class="buy" @click="addToBag">
           {{ added ? 'Agregado a la bolsa' : 'Agregar a la bolsa' }}
         </button>
         <button type="button" class="fav">Guardar en favoritos</button>
@@ -143,7 +143,7 @@ function addToBag() {
         <ul class="perks">
           <li>Envío gratis desde $1,500 MXN</li>
           <li>Cambios en 30 días</li>
-        </ul>
+        </ul> -->
       </div>
     </div>
 
