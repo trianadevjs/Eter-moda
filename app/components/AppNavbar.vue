@@ -5,10 +5,10 @@ const cartCount = useState<number>('cart-count', () => 0)
 const menuOpen = ref(false)
 
 const links = [
-  { label: 'Hombre', to: '/' },
-  { label: 'Mujer', to: '/' },
-  { label: 'Colección', to: '/' },
-  { label: 'Materiales', to: '/' },
+  { label: 'Hombre', to: '/hombre' },
+  { label: 'Mujer', to: '/mujer' },
+  { label: 'Colección', to: '/coleccion' },
+  { label: 'Materiales', to: '/materiales' },
 ]
 
 // Cierra el menú móvil al cambiar de página

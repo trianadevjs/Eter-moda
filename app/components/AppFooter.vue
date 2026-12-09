@@ -6,9 +6,9 @@ const columns = [
   {
     title: 'Comprar',
     links: [
-      { label: 'Hombre', to: '/' },
-      { label: 'Mujer', to: '/' },
-      { label: 'Colección', to: '/' },
+      { label: 'Hombre', to: '/hombre' },
+      { label: 'Mujer', to: '/mujer' },
+      { label: 'Colección', to: '/coleccion' },
       { label: 'Lo más nuevo', to: '/' },
     ],
   },
@@ -17,15 +17,14 @@ const columns = [
     links: [
       { label: 'Envíos', to: '/' },
       { label: 'Cambios y devoluciones', to: '/' },
-      { label: 'Guía de tallas', to: '/' },
+      { label: 'Guía de tallas', to: '/tallas' },
       { label: 'Contacto', to: '/' },
     ],
   },
   {
     title: 'ETER',
     links: [
-      { label: 'Materiales', to: '/' },
-      { label: 'Reparación gratis', to: '/' },
+      { label: 'Materiales', to: '/materiales' },
       { label: 'Nosotros', to: '/' },
     ],
   },
@@ -73,7 +72,7 @@ function subscribe() {
       <span>© {{ year }} ETER, Torreón, Coahuila.</span>
       <div class="legal">
         <NuxtLink to="/">Privacidad</NuxtLink>
-        <NuxtLink to="/">Términos</NuxtLink>
+        <NuxtLink to="/terminos">Términos</NuxtLink>
         <a href="https://www.instagram.com/eter_moda/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
